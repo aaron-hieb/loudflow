@@ -1,5 +1,5 @@
 import { Outlet, Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, FolderOpen, Menu, X, Zap, Sun, Moon, BarChart2, Archive, Receipt, Boxes, Building2, ListTodo, ShoppingCart, PackageOpen, Wrench } from "lucide-react";
+import { LayoutDashboard, Users, FolderOpen, Menu, X, Zap, Sun, Moon, BarChart2, Archive, Receipt, Boxes, Building2, ListTodo, ShoppingCart, PackageOpen, Wrench, Truck } from "lucide-react";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/AuthContext";
@@ -10,7 +10,8 @@ const navItems = [
 { path: "/events", label: "Upcoming Events", icon: FolderOpen },
 { path: "/past-events", label: "Past Events", icon: Archive, indent: true },
 { path: "/contacts", label: "Contacts", icon: Users },
-{ path: "/venues", label: "Venues", icon: Building2 }];
+{ path: "/venues", label: "Venues", icon: Building2 },
+{ path: "/trucks", label: "Trucks", icon: Truck }];
 
 const shopNavItems = [
 { path: "/todo", label: "To-Do", icon: ListTodo },

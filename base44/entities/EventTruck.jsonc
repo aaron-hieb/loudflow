@@ -1,0 +1,73 @@
+{
+  "name": "EventTruck",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "title": "Event ID"
+    },
+    "truck_id": {
+      "type": "string",
+      "title": "Truck ID"
+    },
+    "truck_name": {
+      "type": "string",
+      "title": "Truck Name"
+    },
+    "pickup_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Pickup Date"
+    },
+    "return_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Return Date"
+    },
+    "driver": {
+      "type": "string",
+      "title": "Driver"
+    },
+    "cost": {
+      "type": "number",
+      "title": "Rental Cost"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "event_id",
+    "truck_id",
+    "truck_name"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

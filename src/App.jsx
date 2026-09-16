@@ -16,6 +16,7 @@ import MonthlyExpenses from './pages/MonthlyExpenses';
 import PastEvents from './pages/PastEvents';
 import Inventory from './pages/Inventory';
 import Venues from './pages/Venues';
+import Trucks from './pages/Trucks';
 import TodoList from './pages/TodoList';
 import PurchaseList from './pages/PurchaseList';
 import LargePurchaseList from './pages/LargePurchaseList';
@@ -109,6 +110,7 @@ const AuthenticatedApp = () => {
           <Route path="/past-events" element={<PastEvents />} />
           <Route path="/inventory" element={<Inventory />} />
           <Route path="/venues" element={<Venues />} />
+          <Route path="/trucks" element={<Trucks />} />
           <Route path="/todo" element={<TodoList />} />
           <Route path="/purchases" element={<PurchaseList />} />
           <Route path="/repairs" element={<RepairList />} />

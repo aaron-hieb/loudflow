@@ -23,6 +23,7 @@ import EventContactsTab from "../components/event/EventContactsTab";
 import FilesTab from "../components/event/FilesTab";
 import CrewTab from "../components/event/CrewTab";
 import VenueTab from "../components/event/VenueTab";
+import TrucksTab from "../components/event/TrucksTab";
 import ReimbursementsTab from "../components/event/ReimbursementsTab";
 import ExpensesTab from "../components/event/ExpensesTab";
 import moment from "moment";
@@ -39,6 +40,7 @@ export default function EventDetail() {
   const [gearItems, setGearItems] = useState([]);
   const [eventFiles, setEventFiles] = useState([]);
   const [crew, setCrew] = useState([]);
+  const [eventTrucks, setEventTrucks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showEdit, setShowEdit] = useState(false);
   const [editForm, setEditForm] = useState({});
@@ -49,7 +51,7 @@ export default function EventDetail() {
   }, [eventId]);
 
   async function loadAll() {
-    const [evt, schedule, fl, ht, gear, files, crewList] = await Promise.all([
+    const [evt, schedule, fl, ht, gear, files, crewList, trucksList] = await Promise.all([
       base44.entities.Event.get(eventId),
       base44.entities.ScheduleItem.filter({ event_id: eventId }),
       base44.entities.Flight.filter({ event_id: eventId }),
@@ -57,6 +59,7 @@ export default function EventDetail() {
       base44.entities.GearItem.filter({ event_id: eventId }),
       base44.entities.EventFile.filter({ event_id: eventId }),
       base44.entities.CrewMember.filter({ event_id: eventId }),
+      base44.entities.EventTruck.filter({ event_id: eventId }),
     ]);
     setEvent(evt);
     setScheduleItems(schedule);
@@ -65,6 +68,7 @@ export default function EventDetail() {
     setGearItems(gear);
     setEventFiles(files);
     setCrew(crewList);
+    setEventTrucks(trucksList);
     setEditForm({
       name: evt.name || "", client: evt.client || "", venue: evt.venue || "",
       city: evt.city || "", start_date: evt.start_date || "", end_date: evt.end_date || "",
@@ -180,6 +184,7 @@ export default function EventDetail() {
           <TabsTrigger value="contacts">Contacts</TabsTrigger>
           <TabsTrigger value="crew">Crew</TabsTrigger>
           <TabsTrigger value="venue">Venue</TabsTrigger>
+          <TabsTrigger value="trucks">Trucks</TabsTrigger>
           <TabsTrigger value="reimbursements">Reimbursements</TabsTrigger>
           <TabsTrigger value="files">Files</TabsTrigger>
           {isAdmin && <TabsTrigger value="expenses">Expenses</TabsTrigger>}
@@ -204,6 +209,9 @@ export default function EventDetail() {
         </TabsContent>
         <TabsContent value="venue" className="mt-6">
           <VenueTab eventId={eventId} isAdmin={isAdmin} startDate={event.start_date} endDate={event.end_date} city={event.city} />
+        </TabsContent>
+        <TabsContent value="trucks" className="mt-6">
+          <TrucksTab eventId={eventId} trucks={eventTrucks} onRefresh={loadAll} isAdmin={isAdmin} />
         </TabsContent>
         <TabsContent value="reimbursements" className="mt-6">
           <ReimbursementsTab eventId={eventId} isAdmin={isAdmin} />

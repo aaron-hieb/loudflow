@@ -1,0 +1,81 @@
+{
+  "name": "Truck",
+  "type": "object",
+  "properties": {
+    "truck_name": {
+      "type": "string",
+      "title": "Truck Name / Identifier"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "box_truck",
+        "semi",
+        "trailer",
+        "sprinter_van",
+        "pickup",
+        "flatbed",
+        "other"
+      ],
+      "default": "box_truck",
+      "title": "Type"
+    },
+    "rental_company": {
+      "type": "string",
+      "title": "Rental Company"
+    },
+    "truck_length": {
+      "type": "number",
+      "title": "Overall Truck Length (ft)"
+    },
+    "box_length": {
+      "type": "number",
+      "title": "Box / Cargo Length (ft)"
+    },
+    "box_height": {
+      "type": "number",
+      "title": "Box / Cargo Height (ft)"
+    },
+    "box_width": {
+      "type": "number",
+      "title": "Box / Cargo Width (ft)"
+    },
+    "payload_capacity": {
+      "type": "number",
+      "title": "Payload Capacity (lbs)"
+    },
+    "license_plate": {
+      "type": "string",
+      "title": "License Plate"
+    },
+    "vin": {
+      "type": "string",
+      "title": "VIN"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "truck_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
