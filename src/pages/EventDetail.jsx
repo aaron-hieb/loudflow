@@ -84,6 +84,12 @@ export default function EventDetail() {
     else delete payload.budget;
     if (!payload.end_date) delete payload.end_date;
     await base44.entities.Event.update(eventId, payload);
+    if (payload.status === "completed" && event.status !== "completed") {
+      const toReturn = gearItems.filter((g) => g.status !== "unpacked");
+      if (toReturn.length) {
+        await base44.entities.GearItem.bulkUpdate(toReturn.map((g) => ({ id: g.id, status: "unpacked" })));
+      }
+    }
     setShowEdit(false);
     setSaving(false);
     loadAll();
