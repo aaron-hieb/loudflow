@@ -96,6 +96,20 @@ export default function EventDetail() {
   }
 
   async function handleDelete() {
+    await Promise.all([
+      base44.entities.GearItem.deleteMany({ event_id: eventId }),
+      base44.entities.ScheduleItem.deleteMany({ event_id: eventId }),
+      base44.entities.Flight.deleteMany({ event_id: eventId }),
+      base44.entities.Hotel.deleteMany({ event_id: eventId }),
+      base44.entities.CrewMember.deleteMany({ event_id: eventId }),
+      base44.entities.EventFile.deleteMany({ event_id: eventId }),
+      base44.entities.VenueInfo.deleteMany({ event_id: eventId }),
+      base44.entities.EventContact.deleteMany({ event_id: eventId }),
+      base44.entities.Reimbursement.deleteMany({ event_id: eventId }),
+      base44.entities.Expense.deleteMany({ event_id: eventId }),
+      base44.entities.EventTruck.deleteMany({ event_id: eventId }),
+      base44.entities.EventMessage.deleteMany({ event_id: eventId }),
+    ]);
     await base44.entities.Event.delete(eventId);
     navigate("/events");
   }
